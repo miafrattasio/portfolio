@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
         yearEl.textContent = new Date().getFullYear();
     }
 
-    // 2. Dark / Light Theme Toggle (persisted in localStorage)
+    // 2. Dark / Light Theme Toggle (persisted in localStorage across pages)
     const root = document.documentElement;
     const themeToggle = document.getElementById("theme-toggle");
     const themeIcon = document.getElementById("theme-icon");
@@ -16,27 +16,33 @@ document.addEventListener("DOMContentLoaded", () => {
     function setTheme(theme) {
         root.setAttribute("data-theme", theme);
         localStorage.setItem("theme", theme);
-        themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+        if (themeIcon) {
+            themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+        }
     }
 
-    themeToggle.addEventListener("click", () => {
-        const current = root.getAttribute("data-theme");
-        setTheme(current === "dark" ? "light" : "dark");
-    });
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const current = root.getAttribute("data-theme");
+            setTheme(current === "dark" ? "light" : "dark");
+        });
+    }
 
     // 3. Mobile Navigation Menu
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
-    menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
-    });
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+        });
 
-    navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => navLinks.classList.remove("open"));
-    });
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => navLinks.classList.remove("open"));
+        });
+    }
 
-    // 4. Copy Email to Clipboard
+    // 4. Copy Email to Clipboard (only runs on pages with #copy-email-btn)
     const copyBtn = document.getElementById("copy-email-btn");
     if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
@@ -54,47 +60,49 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 5. Project Category Filtering + Live Search
+    // 5. Project Category Filtering + Live Search (only runs on index.html)
     const filterButtons = document.querySelectorAll(".filter-btn");
     const projectCards = document.querySelectorAll(".project-card");
     const searchInput = document.getElementById("project-search");
     const projectCount = document.getElementById("project-count");
 
-    let activeCategory = "all";
+    if (searchInput && projectCount && projectCards.length > 0) {
+        let activeCategory = "all";
 
-    function updateProjects() {
-        const query = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
+        function updateProjects() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
 
-        projectCards.forEach((card) => {
-            const categories = card.dataset.category.split(" ");
-            const text = card.textContent.toLowerCase();
+            projectCards.forEach((card) => {
+                const categories = card.dataset.category.split(" ");
+                const text = card.textContent.toLowerCase();
 
-            const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
-            const matchesSearch = !query || text.includes(query);
+                const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
+                const matchesSearch = !query || text.includes(query);
 
-            if (matchesCategory && matchesSearch) {
-                card.classList.remove("hidden");
-                visibleCount++;
-            } else {
-                card.classList.add("hidden");
-            }
+                if (matchesCategory && matchesSearch) {
+                    card.classList.remove("hidden");
+                    visibleCount++;
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+
+            projectCount.textContent = `Showing ${visibleCount} of ${projectCards.length} projects`;
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCategory = btn.dataset.filter;
+                updateProjects();
+            });
         });
 
-        projectCount.textContent = `Showing ${visibleCount} of ${projectCards.length} projects`;
+        searchInput.addEventListener("input", updateProjects);
+        updateProjects();
     }
-
-    filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            filterButtons.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            activeCategory = btn.dataset.filter;
-            updateProjects();
-        });
-    });
-
-    searchInput.addEventListener("input", updateProjects);
-    updateProjects();
 
     // 6. Scroll Reveal & Active Nav Link Highlighting
     const sections = document.querySelectorAll("section.section");
@@ -119,7 +127,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (entry.isIntersecting) {
                     const id = entry.target.getAttribute("id");
                     navItems.forEach((link) => {
-                        link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+                        const href = link.getAttribute("href");
+                        if (href && href.startsWith("#")) {
+                            link.classList.toggle("active", href === `#${id}`);
+                        }
                     });
                 }
             });
