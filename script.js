@@ -139,6 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
         '-.___________.-'  / \\  and a love for the ocean & trails.
                       \\___/
         `,
-        "color: #2dd4bf; font-family: monospace; font-size: 12px; font-weight: bold;"
+        "color: #f472b6; font-family: monospace; font-size: 12px; font-weight: bold;"
     );
 });
