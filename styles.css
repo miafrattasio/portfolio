@@ -393,8 +393,12 @@ a:hover {
     transition: transform 0.4s ease;
 }
 
-.photo-frame img.crop-bottom {
+.photo-frame img.crop-75 {
     object-position: 50% 75%;
+}
+
+.photo-frame img.crop-bottom {
+    object-position: bottom;
 }
 
 .photo-card:hover .photo-frame img {
