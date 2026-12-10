@@ -128,4 +128,17 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     sections.forEach((section) => navObserver.observe(section));
+
+    // 7. Developer Console Whale Easter Egg
+    console.log(
+        `%c
+        .-------------.__
+       /   _   _   _     \\      Hey there, curious inspector!
+      |   (_) (_) (_)     |     Welcome to Mia Frattasio's portfolio.
+       \\                 /  _   Built with clean code, cybersecurity rigor,
+        '-.___________.-'  / \\  and a love for the ocean & trails.
+                      \\___/
+        `,
+        "color: #2dd4bf; font-family: monospace; font-size: 12px; font-weight: bold;"
+    );
 });
