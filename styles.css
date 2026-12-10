@@ -394,7 +394,7 @@ a:hover {
 }
 
 .photo-frame img.crop-bottom {
-    object-position: bottom;
+    object-position: 50% 75%;
 }
 
 .photo-card:hover .photo-frame img {
