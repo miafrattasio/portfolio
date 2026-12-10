@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal | Mia Frattasio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 54 C32 38, 22 24, 6 20 C12 32, 22 36, 28 36 C28 44, 26 50, 24 54 Z M32 54 C32 38, 42 24, 58 20 C52 32, 42 36, 36 36 C36 44, 38 50, 40 54 Z' fill='%23f472b6'/%3E%3C/svg%3E">
+    <meta name="description" content="Beyond the terminal: whales, boats, kayaking, tennis, crocheting, and life in Boston with Mia Frattasio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">mia<span>.frattasio</span></a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">&larr; Portfolio</a></li>
+                <li><a href="#ocean" class="nav-link">Ocean &amp; Boats</a></li>
+                <li><a href="#tennis" class="nav-link">Tennis &amp; Trails</a></li>
+                <li><a href="#home-life" class="nav-link">Cat &amp; Crochet</a></li>
+                <li><a href="personal.html" class="nav-link nav-personal active">Personal</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark mode" title="Toggle theme">
+                    <span id="theme-icon">☀️</span>
+                </button>
+                <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Compact Personal Hero -->
+    <header id="top" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-eyebrow">Beyond the Terminal</p>
+                <h1 class="name-title">Life Offline</h1>
+                <h2 class="current-title" style="margin-bottom: 0;">
+                    Chasing whale sightings on the Atlantic, early-morning tennis matches, coastal kayaking, yarn projects, and hanging out with my cat in Boston.
+                </h2>
+            </div>
+        </div>
+    </header>
+
+    <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,20 C300,55 450,0 750,30 C950,50 1100,15 1200,25 L1200,0 L0,0 Z" fill="var(--border)"></path>
+        </svg>
+    </div>
+
+    <main class="container">
+
+        <!-- Whales, Boats & Kayaking -->
+        <section id="ocean" class="section reveal">
+            <h2 class="section-title">Whales, Boats &amp; the Ocean</h2>
+            <p class="section-intro">
+                Growing up on the South Shore and living in Boston, being near the water is my favorite reset. Whether it's offshore whale watches, afternoons out on a boat, or kayaking calm coves, nothing beats salt air and open water.
+            </p>
+            <div class="gallery-grid">
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/whales.jpg" alt="Whale watching on the Atlantic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🐋</span>
+                            <small>Add images/whales.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Whale Watching</h3>
+                        <p>Spotting humpbacks breaching off the Massachusetts coast.</p>
+                    </div>
+                </article>
+
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/boat.jpg" alt="Out on the boat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>⛵</span>
+                            <small>Add images/boat.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Days on the Water</h3>
+                        <p>Summer afternoons cruising the harbor and coastal bays.</p>
+                    </div>
+                </article>
+
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/kayak.jpg" alt="Kayaking along the coast" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🛶</span>
+                            <small>Add images/kayak.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Kayaking</h3>
+                        <p>Exploring quiet inlets and rivers by paddle.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Tennis & Hiking -->
+        <section id="tennis" class="section reveal">
+            <h2 class="section-title">Tennis &amp; Trails</h2>
+            <p class="section-intro">
+                From teaching junior clinics in Norwell and competing on WPI Club Tennis to playing with the Boston Tennis Club, tennis has been a constant in my life—usually paired with weekend hikes around New England.
+            </p>
+            <div class="gallery-grid">
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/tennis-1.jpg" alt="On the tennis court" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🎾</span>
+                            <small>Add images/tennis-1.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Court Time</h3>
+                        <p>Matches and drills with the Boston Tennis Club.</p>
+                    </div>
+                </article>
+
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/tennis-2.jpg" alt="Tennis match day" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🏆</span>
+                            <small>Add images/tennis-2.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Club &amp; Coaching Days</h3>
+                        <p>Years on the baseline from South Shore courts to WPI.</p>
+                    </div>
+                </article>
+
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/hiking.jpg" alt="New England hiking trail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🥾</span>
+                            <small>Add images/hiking.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Weekend Hikes</h3>
+                        <p>Trail views and summit breaks across New England.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Cat & Crocheting -->
+        <section id="home-life" class="section reveal">
+            <h2 class="section-title">My Cat &amp; Crochet Projects</h2>
+            <p class="section-intro">
+                When I'm off the water and off the court, you'll find me working through a new yarn pattern (a habit that started when I co-founded the WPI Crochet Club) with supervisor oversight from my cat.
+            </p>
+            <div class="two-col-grid">
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/cat.jpg" alt="My cat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🐈</span>
+                            <small>Add images/cat.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Chief Quality Inspector</h3>
+                        <p>Keeping my keyboard warm and testing every new blanket.</p>
+                    </div>
+                </article>
+
+                <article class="card photo-card">
+                    <div class="photo-frame">
+                        <img src="images/crochet.jpg" alt="Handmade crochet project" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-placeholder">
+                            <span>🧶</span>
+                            <small>Add images/crochet.jpg</small>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>Stitch by Stitch</h3>
+                        <p>Recent handmade pieces, wearables, and amigurumi.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; <span id="year"></span> Mia Frattasio &bull; Coded between Boston, the trails, and the tide</p>
+            <div class="footer-links">
+                <a href="index.html">Back to Portfolio</a>
+                <a href="mailto:mia.frattasio@gmail.com">mia.frattasio@gmail.com</a>
+                <a href="https://www.linkedin.com/in/mia-frattasio" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
