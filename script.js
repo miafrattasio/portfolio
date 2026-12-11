@@ -5,30 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
         yearEl.textContent = new Date().getFullYear();
     }
 
-    // 2. Dark / Light Theme Toggle (persisted in localStorage across pages)
-    const root = document.documentElement;
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-
-    const savedTheme = localStorage.getItem("theme") || "dark";
-    setTheme(savedTheme);
-
-    function setTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-        if (themeIcon) {
-            themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
-        }
-    }
-
-    if (themeToggle) {
-        themeToggle.addEventListener("click", () => {
-            const current = root.getAttribute("data-theme");
-            setTheme(current === "dark" ? "light" : "dark");
-        });
-    }
-
-    // 3. Mobile Navigation Menu
+    // 2. Mobile Navigation Menu
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
@@ -42,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 4. Copy Email to Clipboard (only runs on pages with #copy-email-btn)
+    // 3. Copy Email to Clipboard (only runs on pages with #copy-email-btn)
     const copyBtn = document.getElementById("copy-email-btn");
     if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
@@ -60,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 5. Project Category Filtering + Live Search (only runs on index.html)
+    // 4. Project Category Filtering + Live Search (only runs on index.html)
     const filterButtons = document.querySelectorAll(".filter-btn");
     const projectCards = document.querySelectorAll(".project-card");
     const searchInput = document.getElementById("project-search");
@@ -104,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateProjects();
     }
 
-    // 6. Scroll Reveal & Active Nav Link Highlighting
+    // 5. Scroll Reveal & Active Nav Link Highlighting
     const sections = document.querySelectorAll("section.section");
     const navItems = document.querySelectorAll(".nav-link");
 
@@ -140,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     sections.forEach((section) => navObserver.observe(section));
 
-    // 7. Developer Console Whale Easter Egg
+    // 6. Developer Console Whale Easter Egg
     console.log(
         `%c
         .-------------.__
@@ -150,6 +127,6 @@ document.addEventListener("DOMContentLoaded", () => {
         '-.___________.-'  / \\  and a love for the ocean & trails.
                       \\___/
         `,
-        "color: #f472b6; font-family: monospace; font-size: 12px; font-weight: bold;"
+        "color: #db2777; font-family: monospace; font-size: 12px; font-weight: bold;"
     );
 });
