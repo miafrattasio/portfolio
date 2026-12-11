@@ -1,19 +1,5 @@
-/* --- Theme Variables ("Sunset Over the Atlantic") --- */
+/* --- Theme Variables (Coastal Daylight: Navy & Pink) --- */
 :root {
-    --bg: #071322;             /* Deep abyssal ocean */
-    --bg-elevated: #0f2137;    /* Midnight marine slate */
-    --border: rgba(244, 114, 182, 0.16);
-    --text: #f8fafc;
-    --text-muted: #94a3b8;
-    --accent: #f472b6;         /* Signature pink sunset accent */
-    --accent-alt: #2dd4bf;     /* Sea-glass teal secondary accent */
-    --accent-soft: rgba(244, 114, 182, 0.12);
-    --shadow: 0 12px 32px rgba(2, 8, 20, 0.45);
-    --radius: 16px;
-    --max-width: 1120px;
-}
-
-[data-theme="light"] {
     --bg: #f4f7fb;             /* Crisp coastal daylight */
     --bg-elevated: #ffffff;
     --border: rgba(30, 58, 138, 0.14);
@@ -23,6 +9,8 @@
     --accent-alt: #1e3a8a;     /* Classic Atlantic navy */
     --accent-soft: rgba(219, 39, 119, 0.09);
     --shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+    --max-width: 1120px;
 }
 
 /* --- Reset & Base --- */
@@ -41,7 +29,6 @@ body {
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3 {
@@ -165,13 +152,6 @@ a:hover {
     padding: 2.75rem 1.5rem 2.25rem;
     background-image:
         radial-gradient(circle at 82% 22%, var(--accent-soft), transparent 45%),
-        radial-gradient(circle at 18% 80%, color-mix(in srgb, var(--accent-alt) 10%, transparent), transparent 45%),
-        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 Q 30 45, 60 60 T 120 60 M0 90 Q 30 75, 60 90 T 120 90 M0 30 Q 30 15, 60 30 T 120 30' fill='none' stroke='%232dd4bf' stroke-opacity='0.06' stroke-width='1.5'/%3E%3C/svg%3E");
-}
-
-[data-theme="light"] .hero {
-    background-image:
-        radial-gradient(circle at 82% 22%, var(--accent-soft), transparent 45%),
         radial-gradient(circle at 18% 80%, rgba(30, 58, 138, 0.07), transparent 45%),
         url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 Q 30 45, 60 60 T 120 60 M0 90 Q 30 75, 60 90 T 120 90 M0 30 Q 30 15, 60 30 T 120 30' fill='none' stroke='%231e3a8a' stroke-opacity='0.07' stroke-width='1.5'/%3E%3C/svg%3E");
 }
@@ -181,13 +161,13 @@ a:hover {
     margin: 0 auto;
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 2.25rem;
 }
 
 .profile-photo-wrapper {
     position: relative;
-    width: 136px;
-    height: 136px;
+    width: 168px;
+    height: 168px;
     flex-shrink: 0;
     border-radius: 50%;
     padding: 4px;
@@ -220,7 +200,7 @@ a:hover {
     border-radius: 50%;
     background: var(--bg-elevated);
     color: var(--accent);
-    font-size: 2.3rem;
+    font-size: 2.6rem;
     font-weight: 700;
     align-items: center;
     justify-content: center;
@@ -383,6 +363,10 @@ a:hover {
     border-bottom: 1px solid var(--border);
     overflow: hidden;
     position: relative;
+}
+
+#travel .photo-frame {
+    aspect-ratio: 3 / 4;
 }
 
 .photo-frame img {
